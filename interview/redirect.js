@@ -20,6 +20,10 @@ async function connect() {
     const base = await get(
       `https://raw.githubusercontent.com/adoralai/stocks/interview-tunnel/tunnel.txt?t=${Date.now()}`, "cors",
     );
+    if (base === "paused") {
+      status.textContent = "Interview practice is paused.";
+      return;
+    }
     if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(base)) throw new Error("Invalid address");
     if (await get(`${base}/healthz`, "cors") !== "interview-practice-ok") throw new Error("Unavailable");
     location.replace(`${base}/`);
